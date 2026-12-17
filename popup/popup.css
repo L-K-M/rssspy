@@ -161,3 +161,22 @@ body {
     color: var(--muted);
     font-size: 13px;
 }
+
+/* Werkhof UI 0.1.0 | Unlicense | Native controls for host-styled pages */
+@layer werkhof {
+  :where(.wh-controls) :where(button, input, select, textarea, a[href], summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--wh-focus, Highlight);
+    outline-offset: 3px;
+    scroll-margin-block: .75rem;
+  }
+  :where(.wh-controls) :where(button, input, select, textarea) { font: inherit; max-inline-size: 100%; box-sizing: border-box }
+  :where(.wh-controls) :where(button, select, input[type=submit], input[type=reset], summary) { cursor: pointer }
+  :where(.wh-controls) :where(button, input, select, textarea):disabled { cursor: not-allowed }
+  :where(.wh-controls) :where(input[type=checkbox], input[type=radio], input[type=range], progress) { accent-color: var(--wh-accent, auto) }
+  :where(.wh-controls) :where(input, select, textarea)[aria-invalid=true] { border-color: var(--wh-danger, #ad2031) }
+  :where(.wh-controls) :where(button, input[type=submit])[aria-busy=true] { cursor: progress }
+  @media (forced-colors: active) {
+    :where(.wh-controls) :where(button, input, textarea, select) { border: 1px solid ButtonText }
+    :where(.wh-controls) :where(button, input, textarea, select):disabled { color: GrayText; border-color: GrayText }
+  }
+}
